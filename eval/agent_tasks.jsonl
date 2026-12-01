@@ -1,0 +1,38 @@
+{"id": "calc_01", "category": "calculation", "needs_tools": true, "task": "A store sells notebooks at $3.75 each. If I buy 17 notebooks and pay with a $100 bill, how much change do I get?", "check": {"type": "number", "value": 36.25, "tol": 0.01}}
+{"id": "calc_02", "category": "calculation", "needs_tools": true, "task": "What is 15% of 2,480 plus the square root of 1,764?", "check": {"type": "number", "value": 414, "tol": 0.01}}
+{"id": "calc_03", "category": "calculation", "needs_tools": true, "task": "I invest $5,000 at 4% interest compounded once a year. How much will I have after 6 years? Round to 2 decimals.", "check": {"type": "number", "value": 6326.6, "tol": 0.02}}
+{"id": "calc_04", "category": "calculation", "needs_tools": true, "task": "My car used 23 liters of fuel to drive 287 km. How many liters will it need for 1,000 km? Round to one decimal.", "check": {"type": "number", "value": 80.1, "tol": 0.06}}
+{"id": "calc_05", "category": "calculation", "needs_tools": true, "task": "Convert 98.6 degrees Fahrenheit to Celsius, then convert that to Kelvin. Give the Kelvin value.", "check": {"type": "number", "value": 310.15, "tol": 0.02}}
+{"id": "calc_06", "category": "calculation", "needs_tools": true, "task": "Find the average of 47, 83, 91, 62 and 75, then multiply the average by 12.", "check": {"type": "number", "value": 859.2, "tol": 0.01}}
+{"id": "calc_07", "category": "calculation", "needs_tools": true, "task": "What is the area of a circle with radius 7.5 minus the area of a square with side 6? Round to 2 decimals.", "check": {"type": "number", "value": 140.71, "tol": 0.01}}
+{"id": "calc_08", "category": "calculation", "needs_tools": true, "task": "A recipe needs 2.5 cups of flour for 12 cookies. How many cups do I need for 90 cookies?", "check": {"type": "number", "value": 18.75, "tol": 0.01}}
+{"id": "calc_09", "category": "calculation", "needs_tools": true, "task": "Multiply 123 by 456 and divide the result by 8.", "check": {"type": "number", "value": 7011, "tol": 0.01}}
+{"id": "calc_10", "category": "calculation", "needs_tools": true, "task": "A $1,200 laptop is discounted by 25%, and then 8% sales tax is added to the discounted price. What is the final price?", "check": {"type": "number", "value": 972, "tol": 0.01}}
+{"id": "py_01", "category": "python", "needs_tools": true, "task": "How many prime numbers are there below 10,000?", "check": {"type": "number", "value": 1229, "tol": 0}}
+{"id": "py_02", "category": "python", "needs_tools": true, "task": "What is the sum of the digits of 2 to the power of 100?", "check": {"type": "number", "value": 115, "tol": 0}}
+{"id": "py_03", "category": "python", "needs_tools": true, "task": "What is the 30th Fibonacci number, if the 1st and 2nd are both 1?", "check": {"type": "number", "value": 832040, "tol": 0}}
+{"id": "py_04", "category": "python", "needs_tools": true, "task": "In the sentence 'the quick brown fox jumps over the lazy dog', how many words contain the letter o?", "check": {"type": "number", "value": 4, "tol": 0}}
+{"id": "py_05", "category": "python", "needs_tools": true, "task": "Reverse the string 'tool calling agents' character by character and tell me the result.", "check": {"type": "contains", "any": ["stnega gnillac loot"]}}
+{"id": "py_06", "category": "python", "needs_tools": true, "task": "How many days are there from January 15, 2024 to December 8, 2026?", "check": {"type": "number", "value": 1058, "tol": 0}}
+{"id": "py_07", "category": "python", "needs_tools": true, "task": "What is the median of these numbers: 34, 7, 23, 32, 5, 62, 14?", "check": {"type": "number", "value": 23, "tol": 0}}
+{"id": "py_08", "category": "python", "needs_tools": true, "task": "What is the least common multiple of 12, 18 and 30?", "check": {"type": "number", "value": 180, "tol": 0}}
+{"id": "py_09", "category": "python", "needs_tools": true, "task": "What day of the week was July 20, 1969?", "check": {"type": "contains", "any": ["sunday"]}}
+{"id": "py_10", "category": "python", "needs_tools": true, "task": "How many vowels are in the phrase 'Northeastern University'?", "check": {"type": "number", "value": 8, "tol": 0}}
+{"id": "py_11", "category": "python", "needs_tools": true, "task": "Starting from 27, how many steps does the Collatz sequence (halve if even, 3n+1 if odd) take to reach 1?", "check": {"type": "number", "value": 111, "tol": 0}}
+{"id": "py_12", "category": "python", "needs_tools": true, "task": "What is the sum of the squares of the integers from 1 to 250?", "check": {"type": "number", "value": 5239625, "tol": 0}}
+{"id": "search_01", "category": "search", "needs_tools": true, "task": "Who wrote the novel Pride and Prejudice?", "check": {"type": "contains", "any": ["austen"]}}
+{"id": "search_02", "category": "search", "needs_tools": true, "task": "What is the chemical symbol of tungsten?", "check": {"type": "regex", "pattern": "(^|[^A-Za-z])W([^A-Za-z]|$)"}}
+{"id": "search_03", "category": "search", "needs_tools": true, "task": "What is the capital city of Australia?", "check": {"type": "contains", "any": ["canberra"]}}
+{"id": "search_04", "category": "search", "needs_tools": true, "task": "Which chemical element has atomic number 79?", "check": {"type": "contains", "any": ["gold"]}}
+{"id": "search_05", "category": "search", "needs_tools": true, "task": "In what year was Albert Einstein born?", "check": {"type": "number", "value": 1879, "tol": 0}}
+{"id": "multi_01", "category": "search+calculation", "needs_tools": true, "task": "Look up the year the Eiffel Tower was completed, then multiply that year by 2.", "check": {"type": "number", "value": 3778, "tol": 0}}
+{"id": "multi_02", "category": "search+calculation", "needs_tools": true, "task": "Look up the height of Mount Everest in meters, then convert it to feet (1 m = 3.28084 ft). Round to the nearest whole number.", "check": {"type": "number", "value": 29032, "tol": 3}}
+{"id": "multi_03", "category": "search+calculation", "needs_tools": true, "task": "Find the year Apollo 11 landed on the Moon and compute how many years before 2026 that was.", "check": {"type": "number", "value": 57, "tol": 0}}
+{"id": "multi_04", "category": "search+calculation", "needs_tools": true, "task": "Find the year Northeastern University in Boston was founded and compute how many years before 2026 that was.", "check": {"type": "number", "value": 128, "tol": 0}}
+{"id": "multi_05", "category": "search+calculation", "needs_tools": true, "task": "Find the year the Python programming language was first released, then give that year modulo 7.", "check": {"type": "number", "value": 3, "tol": 0}}
+{"id": "multi_06", "category": "search+calculation", "needs_tools": true, "task": "Find the date the Berlin Wall fell, then compute how many days passed from that date until January 1, 2000.", "check": {"type": "number", "value": 3705, "tol": 0}}
+{"id": "multi_07", "category": "calculation+python", "needs_tools": true, "task": "Compute the number of seconds in a leap year, then tell me how many digits that number has.", "check": {"type": "number", "value": 8, "tol": 0}}
+{"id": "none_01", "category": "no_tool", "needs_tools": false, "task": "Translate 'good morning' into Spanish.", "check": {"type": "contains", "any": ["buenos"]}}
+{"id": "none_02", "category": "no_tool", "needs_tools": false, "task": "What is the opposite of the word 'ancient'?", "check": {"type": "contains", "any": ["modern", "new", "recent", "young"]}}
+{"id": "none_03", "category": "no_tool", "needs_tools": false, "task": "Write a one-sentence greeting for a new teammate named Sam.", "check": {"type": "contains", "any": ["sam"]}}
+{"id": "none_04", "category": "no_tool", "needs_tools": false, "task": "Say hello.", "check": {"type": "answered"}}
