@@ -1,0 +1,13 @@
+# Versions the code was tested with (Dec 2026). Install torch first for your platform/CUDA.
+torch>=2.5
+transformers==5.5.4
+datasets==5.2.0
+peft==0.20.0
+trl==1.19.0
+accelerate==1.14.0
+langgraph==1.2.25
+openai==3.61.0
+python-dotenv
+matplotlib
+# GPU machine only (4-bit loading):
+# bitsandbytes

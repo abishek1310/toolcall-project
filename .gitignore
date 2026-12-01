@@ -1,4 +1,6 @@
 data/*.jsonl
+data/bfcl/
 __pycache__/
 *.pyc
 results/
+.env
