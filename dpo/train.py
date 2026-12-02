@@ -1,5 +1,3 @@
-mkdir -p dpo
-cat > dpo/train.py << 'EOF'
 # DPO (Direct Preference Optimization) with LoRA / QLoRA
 
 import argparse
@@ -79,5 +77,3 @@ trainer = DPOTrainer(
 trainer.train(resume_from_checkpoint=args.resume or None)
 trainer.save_model(args.out)
 print("Saved adapter to", args.out)
-EOF
-ls dpo
