@@ -1,0 +1,20 @@
+== base ==
+Examples:      500
+Valid JSON:    77.2%
+Correct tools: 76.4%
+Exact match:   58.0%
+== sft ==
+Examples:      500
+Valid JSON:    100.0%
+Correct tools: 99.0%
+Exact match:   82.8%
+== dpo ==
+Examples:      500
+Valid JSON:    87.6%
+Correct tools: 86.8%
+Exact match:   68.2%
+== t5 ==
+Examples:      500
+Valid JSON:    98.6%
+Correct tools: 93.4%
+Exact match:   69.4%
