@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "category": "calculator",
+    "question": "What is 347 * 29?",
+    "expected": [
+      "10063"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "category": "calculator",
+    "question": "What is (1250 - 375) / 25?",
+    "expected": [
+      "35"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "category": "calculator",
+    "question": "What is 2 to the power of 20?",
+    "expected": [
+      "1048576"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "category": "calculator",
+    "question": "What is 15% of 840?",
+    "expected": [
+      "126"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "category": "calculator",
+    "question": "What is 7845 divided by 15?",
+    "expected": [
+      "523"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "category": "calculator",
+    "question": "What is (48 + 72) * (19 - 7)?",
+    "expected": [
+      "1440"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "category": "calculator",
+    "question": "What is the remainder when 1000 is divided by 37?",
+    "expected": [
+      "1"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "category": "calculator",
+    "question": "What is 123456 + 654321?",
+    "expected": [
+      "777777"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "category": "python",
+    "question": "How many prime numbers are there below 100?",
+    "expected": [
+      "25"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "category": "python",
+    "question": "What is the sum of all even numbers from 1 to 100?",
+    "expected": [
+      "2550"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "category": "python",
+    "question": "How many times does the letter 's' appear in the word 'mississippi'?",
+    "expected": [
+      "4"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "category": "python",
+    "question": "What is the string 'toolcalling' written backwards?",
+    "expected": [
+      "gnillacloot"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "category": "python",
+    "question": "What is the 15th Fibonacci number, if the 1st and 2nd are both 1?",
+    "expected": [
+      "610"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "category": "python",
+    "question": "What is 12 factorial?",
+    "expected": [
+      "479001600"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "category": "python",
+    "question": "How many words are in the sentence 'the quick brown fox jumps over the lazy dog'?",
+    "expected": [
+      "9"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "category": "python",
+    "question": "What is the sum of the digits of 2 to the power of 15?",
+    "expected": [
+      "26"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "category": "search",
+    "question": "What is the capital of Canada?",
+    "expected": [
+      "Ottawa"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "category": "search",
+    "question": "Who wrote the novel Pride and Prejudice?",
+    "expected": [
+      "Austen"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "category": "search",
+    "question": "What is the chemical symbol for gold?",
+    "expected": [
+      "Au"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "category": "search",
+    "question": "In which year did the Apollo 11 mission land on the Moon?",
+    "expected": [
+      "1969"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "category": "search",
+    "question": "What is the tallest mountain in Africa?",
+    "expected": [
+      "Kilimanjaro"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "category": "search",
+    "question": "Who painted the Mona Lisa?",
+    "expected": [
+      "Leonardo",
+      "da Vinci"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "category": "search",
+    "question": "What is the largest planet in our solar system?",
+    "expected": [
+      "Jupiter"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "category": "search",
+    "question": "What is the official currency of Japan?",
+    "expected": [
+      "yen"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "category": "search",
+    "question": "Which chemical element has the atomic number 26?",
+    "expected": [
+      "iron",
+      "Fe"
+    ],
+    "type": "text",
+    "tools": [
+      [
+        "web_search"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "category": "multi_step",
+    "question": "In what year did the Berlin Wall fall? Multiply that year by 2.",
+    "expected": [
+      "3978"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "category": "multi_step",
+    "question": "How many sides does a hexagon have? Multiply that number by 15.",
+    "expected": [
+      "90"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "category": "multi_step",
+    "question": "In what year did Apollo 11 land on the Moon? How many years before 2000 was that?",
+    "expected": [
+      "31"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "category": "multi_step",
+    "question": "What is the boiling point of water at sea level in degrees Fahrenheit? Subtract 32 from it, then multiply by 5/9.",
+    "expected": [
+      "100"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "category": "multi_step",
+    "question": "How many days are in a leap year? What is that number squared?",
+    "expected": [
+      "133956"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "category": "multi_step",
+    "question": "In what year was the Eiffel Tower completed? Add 100 to that year.",
+    "expected": [
+      "1989"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "category": "multi_step",
+    "question": "How many planets are in our solar system? Multiply that number by 12.",
+    "expected": [
+      "96"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "category": "multi_step",
+    "question": "What is the atomic number of carbon? Raise it to the power of 3.",
+    "expected": [
+      "216"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "category": "multi_step",
+    "question": "How many players does one soccer team have on the field? Multiply that by 4.",
+    "expected": [
+      "44"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "category": "multi_step",
+    "question": "In what year did World War II end? Subtract 1900 from that year.",
+    "expected": [
+      "45"
+    ],
+    "type": "number",
+    "tools": [
+      [
+        "web_search"
+      ],
+      [
+        "calculator",
+        "python_exec"
+      ]
+    ]
+  }
+]
