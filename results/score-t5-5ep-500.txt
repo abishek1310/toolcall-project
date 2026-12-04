@@ -1,0 +1,4 @@
+Examples:      500
+Valid JSON:    98.2%
+Correct tools: 92.8%
+Exact match:   73.2%

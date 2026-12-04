@@ -174,3 +174,47 @@ Avg tool calls:    1.17
 Tool errors:       2
 Invalid outputs:   12
 Avg seconds/task:  4.8
+ 1 OK    3.4s  '10063'
+ 2 BAD   3.0s  '11'
+ 3 OK    2.8s  '1048576'
+ 4 BAD   8.9s  '412.5'
+ 5 OK    2.8s  '523'
+ 6 OK    5.2s  '1440'
+ 7 BAD   2.7s  '27'
+ 8 OK    3.1s  '777777'
+ 9 OK    4.3s  '25'
+10 BAD   4.5s  '2500'
+11 OK    5.0s  '4'
+12 BAD  14.3s  'llanotlcalledoit'
+13 OK    2.8s  '610'
+14 OK   14.9s  '479001600'
+15 BAD   4.7s  '28'
+16 BAD   4.7s  '32'
+17 OK    4.3s  'Ottawa'
+18 OK    4.7s  'Jane Austen'
+19 OK    4.9s  'Au'
+20 OK    5.2s  '1969'
+21 OK    4.5s  'Mount Kilimanjaro'
+22 OK    4.7s  'Leonardo da Vinci'
+23 OK    5.6s  'Jupiter'
+24 OK    4.3s  'Japanese Yen'
+25 OK    4.8s  'Fe'
+26 OK    7.5s  '1989 * 2 = 3978'
+27 BAD   3.0s  '60'
+28 BAD   3.7s  '1969\n-100 = 1969'
+29 BAD   9.9s  '-40.0'
+30 BAD   7.4s  '366 squared is 133696.'
+31 OK   10.7s  '1889 + 100 = 1989'
+32 OK   12.2s  '96'
+33 OK    5.4s  '216'
+34 BAD   2.9s  '8'
+35 BAD   7.6s  '39'
+
+== t5-5ep (35 tasks) ==
+Task success:      62.9%
+Right tools used:  68.6%
+Avg steps:         2.14
+Avg tool calls:    1.34
+Tool errors:       1
+Invalid outputs:   7
+Avg seconds/task:  5.7
