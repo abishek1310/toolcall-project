@@ -43,9 +43,9 @@ for r in rows:
         tools_ok += 1  
     if canonical(pred) == canonical(gold):
         exact += 1     
-# Report 
+# Report  ("Tool set match" is per example; eval/error_analysis.py reports tool-name F1 per call)
 n = len(rows)
-print(f"Examples:      {n}")
-print(f"Valid JSON:    {valid / n:.1%}")
-print(f"Correct tools: {tools_ok / n:.1%}")
-print(f"Exact match:   {exact / n:.1%}")
+print(f"Examples:       {n}")
+print(f"Valid JSON:     {valid / n:.1%}")
+print(f"Tool set match: {tools_ok / n:.1%}  (all tool names right, per example)")
+print(f"Exact match:    {exact / n:.1%}")

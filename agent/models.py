@@ -27,7 +27,7 @@ class Qwen:
     def __init__(self, model_name, adapter=None, four_bit=True):
         self.tok = AutoTokenizer.from_pretrained(model_name)
         if four_bit:
-            quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+            quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
             self.model = AutoModelForCausalLM.from_pretrained(
                 model_name, quantization_config=quant, dtype=torch.bfloat16, device_map="auto")
         else:

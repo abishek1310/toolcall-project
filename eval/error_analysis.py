@@ -138,7 +138,7 @@ for path in sys.argv[1:]:
 names = list(results)
 
 lines = ["## Metrics\n",
-         "| Model | N | Valid JSON | Exact match | Tool P / R / F1 | Call P / R / F1 |",
+         "| Model | N | Valid JSON | Exact match | Tool-name P / R / F1 (per call) | Full-call P / R / F1 (per call) |",
          "|---|---|---|---|---|---|"]
 for m in names:
     r = results[m]

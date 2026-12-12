@@ -1,6 +1,6 @@
 ## Metrics
 
-| Model | N | Valid JSON | Exact match | Tool P / R / F1 | Call P / R / F1 |
+| Model | N | Valid JSON | Exact match | Tool-name P / R / F1 (per call) | Full-call P / R / F1 (per call) |
 |---|---|---|---|---|---|
 | base-500 | 500 | 77.2% | 58.0% | 99.6% / 81.5% / 89.6% | 81.3% / 66.5% / 73.2% |
 | sft-500 | 500 | 100.0% | 82.8% | 99.5% / 99.4% / 99.5% | 87.0% / 86.9% / 86.9% |

@@ -29,7 +29,7 @@ if args.n:
 #  Model 
 tok = AutoTokenizer.from_pretrained(args.model)
 if args.four_bit:
-    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
     model = AutoModelForCausalLM.from_pretrained(
         args.model, quantization_config=quant, dtype=torch.bfloat16, device_map="auto"
     )
