@@ -16,6 +16,7 @@ MODELS = {
     "t5":     "Flan-T5-Large, 2 epochs (full fine-tune)",
     "t5-5ep": "Flan-T5-Large, 5 epochs (full fine-tune)",
 }
+NO_TOOLS = "No tools (base Qwen answers alone)"  # agent baseline only
 
 
 def header(title):
@@ -24,8 +25,13 @@ def header(title):
 
 #  1. Single-step tool calling 
 def single_step():
-    header("1. Single-step tool calling (same 500 held-out xLAM examples)")
-    files = [f"results/preds-{m}-500.jsonl" for m in MODELS if os.path.exists(f"results/preds-{m}-500.jsonl")]
+    # Use the full 1,000-example test set once every model has it; otherwise the first 500.
+    # Sizes are never mixed, so all models in the table are scored on the same examples.
+    models = [m for m in MODELS if os.path.exists(f"results/preds-{m}-500.jsonl")
+              or os.path.exists(f"results/preds-{m}-1000.jsonl")]
+    size = "1000" if all(os.path.exists(f"results/preds-{m}-1000.jsonl") for m in models) else "500"
+    header(f"1. Single-step tool calling (same {size} held-out xLAM examples)")
+    files = [f"results/preds-{m}-{size}.jsonl" for m in models if os.path.exists(f"results/preds-{m}-{size}.jsonl")]
     # Reuse the error analysis script: prints metrics + error categories
     subprocess.run([sys.executable, "eval/error_analysis.py", *files])
 
@@ -53,18 +59,25 @@ def compute():
 #  3. Agent benchmark 
 def agent():
     header("3. Agent benchmark (LangGraph, 3 tools, 35 tasks; base Qwen writes all final answers)")
-    names = {"base": "base", "sft": "sft", "dpo": "dpo", "t5-2ep": "t5", "t5-5ep": "t5-5ep"}
-    print(f"{'Model':<45}{'Success':>9}{'RightTools':>11}{'Steps':>7}{'Invalid':>8}{'Sec':>6}")
-    for file_name, model in names.items():
+    names = {"none": NO_TOOLS, "base": MODELS["base"], "sft": MODELS["sft"], "dpo": MODELS["dpo"],
+             "t5-2ep": MODELS["t5"], "t5-5ep": MODELS["t5-5ep"]}
+    print(f"{'Model':<45}{'Success':>9}{'RightTools':>11}{'Solved+Tools':>13}{'Steps':>7}{'Invalid':>8}{'Sec':>6}")
+    for file_name, label in names.items():
         path = f"results/agent-{file_name}.jsonl"
         if not os.path.exists(path):
             continue
         rows = [json.loads(line) for line in open(path, encoding="utf-8")]
         n = len(rows)
         success = sum(r["correct"] for r in rows)
-        print(f"{MODELS[model]:<45}{success:>4}/{n:<4}{sum(r['right_tools'] for r in rows) / n:>11.0%}"
+        solved_with_tools = sum(r["correct"] and r["right_tools"] for r in rows)
+        print(f"{label:<45}{success:>4}/{n:<4}{sum(r['right_tools'] for r in rows) / n:>11.0%}"
+              f"{solved_with_tools:>8}/{n:<4}"
               f"{sum(r['steps'] for r in rows) / n:>7.2f}{sum(r['invalid'] for r in rows):>8}"
               f"{sum(r['seconds'] for r in rows) / n:>6.1f}")
+    print("Success: answer is right. RightTools: the needed tools were called.\n"
+          "Solved+Tools: both, so it does not count answers base Qwen already knew without tools.")
+    if not os.path.exists("results/agent-none.jsonl"):
+        print("(No-tools baseline not run yet: python3 agent/run_benchmark.py --name none --four_bit --no_tools)")
 
 
 #  4. Live demo 

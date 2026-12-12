@@ -1,5 +1,10 @@
 data/*.jsonl
 __pycache__/
 *.pyc
-results/
 .env
+
+# Result files (predictions, scores, error analysis, agent runs) are tracked.
+# Model folders inside results/ (adapters, T5 weights, checkpoints) are too large:
+# keep only their metrics.json. Trained adapters are backed up as *.tar.gz in the repo root.
+results/*/*
+!results/*/metrics.json

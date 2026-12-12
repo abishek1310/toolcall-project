@@ -1,0 +1,13 @@
+# Install torch first, for your platform / CUDA version: https://pytorch.org/get-started/locally/
+torch>=2.5
+transformers==5.5.4
+datasets==5.2.0
+peft==0.20.0
+trl==1.19.0          # dpo/train.py uses loss_type=["sigmoid", "sft"] with loss_weights
+accelerate==1.14.0
+sentencepiece        # Flan-T5 tokenizer
+langgraph==1.2.25
+tavily-python        # web_search tool
+python-dotenv
+# GPU machine only (4-bit QLoRA loading with --four_bit):
+# bitsandbytes

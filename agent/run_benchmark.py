@@ -6,6 +6,12 @@
 #   python3 agent/run_benchmark.py --name sft  --four_bit --adapter results/sft-r16
 #   python3 agent/run_benchmark.py --name dpo  --four_bit --adapter results/dpo-r16
 #   python3 agent/run_benchmark.py --name t5   --four_bit --t5 results/t5-large
+#   python3 agent/run_benchmark.py --name none --four_bit --no_tools   (baseline: base Qwen answers alone)
+#
+# The no-tools baseline shows how many tasks base Qwen solves from its own knowledge.
+# "Solved with right tools" counts a task only if the answer is right AND the needed tools were used,
+# so it measures tool calling instead of what the answering model already knows.
+#
 # Laptop test (small model, first 3 tasks):
 #   python agent/run_benchmark.py --name test --model Qwen/Qwen2.5-0.5B-Instruct --n 3
 
@@ -24,6 +30,7 @@ p.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
 p.add_argument("--adapter", default=None, help="LoRA adapter for the tool caller (SFT or DPO)")
 p.add_argument("--t5", default=None, help="trained T5 folder; if given, T5 is the tool caller")
 p.add_argument("--four_bit", action="store_true")
+p.add_argument("--no_tools", action="store_true", help="baseline: never call a tool, base Qwen answers alone")
 p.add_argument("--n", type=int, default=0, help="number of tasks (0 = all)")
 args = p.parse_args()
 
@@ -45,7 +52,12 @@ def right_tools(calls, task):
 
 #  Models: base Qwen always writes the final answer 
 qwen = Qwen(args.model, adapter=args.adapter, four_bit=args.four_bit)
-tool_caller = T5(args.t5).tool_call if args.t5 else qwen.tool_call
+if args.no_tools:
+    tool_caller = lambda query: "[]"   # an empty list of calls: go straight to the answer
+elif args.t5:
+    tool_caller = T5(args.t5).tool_call
+else:
+    tool_caller = qwen.tool_call
 agent = build_agent(tool_caller, qwen.answer)
 
 tasks = json.load(open("agent/tasks.json", encoding="utf-8"))
@@ -70,7 +82,12 @@ n = len(rows)
 print(f"\n== {args.name} ({n} tasks) ==")
 print(f"Task success:      {sum(r['correct'] for r in rows) / n:.1%}")
 print(f"Right tools used:  {sum(r['right_tools'] for r in rows) / n:.1%}")
-print(f"Avg steps:         {sum(r['steps'] for r in rows) / n:.2f}")
+print(f"Solved with right tools: {sum(r['correct'] and r['right_tools'] for r in rows) / n:.1%}")
+for cat in dict.fromkeys(r["category"] for r in rows):
+    group = [r for r in rows if r["category"] == cat]
+    print(f"  {cat:<11} success {sum(r['correct'] for r in group)}/{len(group)}"
+          f"   right tools {sum(r['right_tools'] for r in group)}/{len(group)}")
+print(f"Avg steps:        {sum(r['steps'] for r in rows) / n:.2f}")
 print(f"Avg tool calls:    {sum(r['tool_calls'] for r in rows) / n:.2f}")
 print(f"Tool errors:       {sum(r['tool_errors'] for r in rows)}")
 print(f"Invalid outputs:   {sum(r['invalid'] for r in rows)}")
