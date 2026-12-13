@@ -1,20 +1,25 @@
 == base ==
-Examples:      500
-Valid JSON:    77.2%
-Correct tools: 76.4%
-Exact match:   58.0%
+Examples:       500
+Valid JSON:     95.2%
+Tool set match: 94.2%  (all tool names right, per example)
+Exact match:    76.4%
 == sft ==
-Examples:      500
-Valid JSON:    100.0%
-Correct tools: 99.0%
-Exact match:   82.8%
+Examples:       500
+Valid JSON:     99.6%
+Tool set match: 98.6%  (all tool names right, per example)
+Exact match:    84.2%
 == dpo ==
-Examples:      500
-Valid JSON:    87.6%
-Correct tools: 86.8%
-Exact match:   68.2%
+Examples:       500
+Valid JSON:     92.6%
+Tool set match: 92.0%  (all tool names right, per example)
+Exact match:    76.2%
 == t5 ==
-Examples:      500
-Valid JSON:    98.6%
-Correct tools: 93.4%
-Exact match:   69.4%
+Examples:       500
+Valid JSON:     98.6%
+Tool set match: 93.4%  (all tool names right, per example)
+Exact match:    69.4%
+== t5-5ep ==
+Examples:       500
+Valid JSON:     98.2%
+Tool set match: 92.8%  (all tool names right, per example)
+Exact match:    73.2%
