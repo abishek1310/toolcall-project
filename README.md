@@ -145,5 +145,7 @@ Agent (`agent/run_benchmark.py`):
 - `python_exec` runs model-written code in a separate process with a timeout, an empty working
   folder, no inherited environment variables and (on Linux) CPU / memory / file-size limits. It is
   not a full sandbox: run the agent in a container for untrusted use.
-- The Flan-T5 weights (about 3 GB per run) are not included because of their size; their saved
+- The trained Flan-T5-Large models are on Hugging Face: 
+  [5 epochs](https://huggingface.co/Abishek1310/flan-t5-large-toolcall-5ep) and
+  [2 epochs](https://huggingface.co/Abishek1310/flan-t5-large-toolcall-2ep). Their saved
   predictions and agent runs are in `results/` and are scored in `demo.ipynb`.
