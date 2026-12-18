@@ -25,6 +25,8 @@ To run it yourself, open it in VS Code or Jupyter from the repository's main fol
 seconds. Steps 6–7 (live models) need an NVIDIA GPU (about 8 GB) with bitsandbytes, about 16 GB
 of RAM, and a one-time download of Qwen2.5-7B-Instruct (about 15 GB); without a GPU they are
 skipped automatically. The trained SFT and DPO adapters are included as `*.tar.gz`.
+The web-search task in step 7 also needs a free Tavily API key (https://app.tavily.com): copy
+`.env.example` to `.env` and add `TAVILY_API_KEY`. Without it, that task is skipped.
 
 ## Results (500 held-out xLAM examples)
 
