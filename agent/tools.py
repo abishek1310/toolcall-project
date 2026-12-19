@@ -76,6 +76,7 @@ def calculator(expression):
 #   - an empty temporary folder as its working directory, deleted afterwards
 #   - no inherited environment variables, so API keys (e.g. TAVILY_API_KEY) are not visible
 #   - on Linux/macOS: at most 10 s of CPU, 1 GB of memory, 10 MB per written file
+#     (limits the OS does not support are skipped; macOS has no memory limit)
 #   - 10 s wall-clock timeout
 # This is not a full sandbox (the code can still read other files and use the network);
 # for untrusted use, run the agent inside a container.
@@ -90,7 +91,10 @@ if os.name == "posix":
     import resource
     for limit, value in ((resource.RLIMIT_CPU, {_TIMEOUT}), (resource.RLIMIT_AS, 2**30),
                          (resource.RLIMIT_FSIZE, 10 * 2**20)):
-        resource.setrlimit(limit, (value, value))
+        try:
+            resource.setrlimit(limit, (value, value))
+        except (ValueError, OSError):
+            pass  # this OS does not support the limit (macOS rejects RLIMIT_AS); skip it
 code = sys.argv.pop(1)
 del sys, os
 exec(compile(code, "<code>", "exec"), {{"__name__": "__main__"}})
