@@ -55,6 +55,7 @@ eval/       predict.py (Qwen, optional adapter), predict_t5.py, predict_ollama.p
 agent/      tools.py (web_search, calculator, python_exec), agent.py (LangGraph loop),
             models.py (Qwen / T5 wrappers), run_benchmark.py, tasks.json (35 tasks)
 results/    predictions, scores, error analysis, agent runs, training metrics
+tests/      unit tests (prompt format, scoring, tools, agent loop); no GPU or internet needed
 demo.ipynb  the whole project demo: all results, plus live runs of the trained models (GPU)
 *.tar.gz    trained SFT and DPO LoRA adapters
 ```
@@ -69,6 +70,17 @@ cp .env.example .env         # then add your TAVILY_API_KEY (agent web search)
 ```
 
 Run every command from the repository root. Training and 7B evaluation were run on one NVIDIA L4 (24 GB).
+
+## Unit tests
+
+```bash
+pip install pytest
+python -m pytest tests -q
+```
+
+21 tests check the shared prompt format, JSON parsing and scoring, every error type, the
+calculator and Python tools, and the agent loop (using a fake model). They need no GPU,
+no model download and no internet, and take a few seconds.
 
 ## Reproducing
 
